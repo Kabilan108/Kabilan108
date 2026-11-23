@@ -1,8 +1,10 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.65in]{geometry}
+\usepackage[margin=0.6in]{geometry}
 \usepackage{fontspec,enumitem,titlesec,fancyhdr}
 \usepackage{xurl}
-\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,51,153}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=black,citecolor=black]{hyperref}
 \urlstyle{same}
 \setlength{\emergencystretch}{3em}
 \setmainfont[Path=resources/fonts/PT_Sans/,BoldFont=PT_Sans-Web-Bold,ItalicFont=PT_Sans-Web-Italic,BoldItalicFont=PT_Sans-Web-BoldItalic]{PT_Sans-Web-Regular}
@@ -10,9 +12,9 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \setlist[itemize]{leftmargin=15pt,itemsep=3pt,topsep=3pt,parsep=0pt}
-\setlist[enumerate]{leftmargin=18pt,itemsep=9pt,topsep=5pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=18pt,itemsep=4pt,topsep=4pt,parsep=0pt}
 \titleformat{\section}{\large\sffamily\bfseries}{}{0pt}{}[\titlerule]
-\titlespacing*{\section}{0pt}{12pt}{7pt}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
 \fancyfoot[L]{\small Tony Kabilan Okeke}\fancyfoot[R]{\small\thepage}
 \newcommand{\role}[3]{\textbf{#1}\hfill #2\\\textit{#3}\par}
@@ -31,12 +33,11 @@ B.S., Biomedical Engineering, 2024. Concentration: Neuroengineering. GPA: 3.99/4
 \role{Machine Learning Engineer}{Aug 2024 -- Present}{Moberg Analytics, Philadelphia, PA}
 \begin{itemize}
 \item Led model development, experiments, cross-validation, testing, manuscript drafting, and peer-review revisions for a first-author PRECICECAP study on arterial blood pressure artifact detection, published in \textit{Biomedical Signal Processing and Control}. Released ABP and related ECG artifact-detection models and inference code through OkekeClean.
-\item Implemented density spectral array (DSA) processing for ELECTRO-BOOST, an ancillary study to BOOST-3. Processed over 1,200 EEG recordings from over 200 patients; 10 clinicians use the DSA alongside raw EEG in the study's change-point review workflow.
-\item Built offline and on-demand DSA pipelines that preserve causal filter behavior when processing arbitrary recording segments. The feature is available at at least three hospitals in the US and Europe, in addition to the study environment.
+\item Built offline and on-demand density spectral array (DSA) pipelines for ELECTRO-BOOST, an ancillary study to BOOST-3; the on-demand pipeline approximates sequential causal filtering when serving arbitrary recording segments. Processed over 1,200 EEG recordings from over 200 patients; 10 clinicians use the DSA alongside raw EEG in the study's change-point review workflow, and the feature is available at at least three hospitals in the US and Europe.
 \item Developed a custom EDF parser after benchmarking existing libraries against memory and loading-time requirements. It supports access to over 1,100 EEG files in ELECTRO-BOOST's shared review platform.
 \item Developed Moberg's ACME mobile application and sensor integrations for the US Army TATRC AutoDoc program, funded through MTEC. Rebuilt a React Native prototype in native Kotlin to support concurrent Bluetooth sensor streams and device SDKs. Assembled five kits; delivered four for TATRC evaluation and retained one internally.
-\item Own EEG paging and data-loading improvements for continuous playback in a cloud environment. Support customer deployments, diagnose failures, and deliver hotfixes; contribute requirements and QMS documentation toward a planned 510(k) submission.
-\item Built an early CLARA AI prototype for Moberg's successful Ben Franklin Technology Partners funding pitch and participated in technical Q\&A. Currently developing a research-agent demonstration for an upcoming NCS informatics workshop.
+\item Lead development of Clara Studio, an agentic environment for analyzing ICU physiological data: the agent writes, runs, and checks analyses, using Moberg's signal-processing and analytics libraries where implementations exist. Presented it at NCS 2026. Built the earlier CLARA prototype for Moberg's successful Ben Franklin Technology Partners funding pitch.
+\item Lead software architecture documentation for a planned 510(k) submission and coordinate the team's design documentation. Own the cybersecurity management plan and the hardening of deployed systems and development environments. Support deployments at six hospitals in the US and Europe, diagnose failures, and deliver hotfixes.
 \end{itemize}
 
 \role{Data Scientist}{Apr -- Sep 2023}{IVIVT Non-Clinical Safety, GSK, Collegeville, PA}
@@ -45,8 +46,6 @@ B.S., Biomedical Engineering, 2024. Concentration: Neuroengineering. GPA: 3.99/4
 \item Worked with the HESI eSTAR carcinogenicity group on neural-network models of molecular initiating events using rat transcriptomics data, and explored compound embeddings and biomarker models using ChEMBL data.
 \end{itemize}
 
-\newpage
-\section{Research and engineering experience, continued}
 \role{Data Scientist}{Apr -- Sep 2022}{IVIVT Non-Clinical Safety, GSK, Collegeville, PA}
 \begin{itemize}
 \item Built a Dash/Flask application for statistical analysis and biomarker discovery in high-content imaging data; used Dask for computation and deployed through RStudio Connect.
@@ -54,12 +53,12 @@ B.S., Biomedical Engineering, 2024. Concentration: Neuroengineering. GPA: 3.99/4
 \end{itemize}
 \role{Computational Research Assistant}{Mar 2021 -- Aug 2022}{Invenio Lab, Penn Medicine, Philadelphia, PA}
 \begin{itemize}
-\item Analyzed longitudinal serum and urinary biomarkers in COVID-19 and cardiac-surgery cohorts, contributing to publications on immune activation, neuroinjury, and complement pathways.
+\item Analyzed longitudinal serum and urinary biomarkers in COVID-19 and cardiac-surgery cohorts, contributing to six journal articles and two SCCM 2022 abstracts, one as first author.
 \item Developed Python and R workflows for ELISA and sequencing data ingestion, quality control, and analysis, including differential methylation and pathway enrichment.
 \end{itemize}
 \role{Research Assistant}{May 2020 -- Jun 2021}{Zhou Lab, Children's Hospital of Philadelphia, Philadelphia, PA}
 \begin{itemize}
-\item Contributed to SeSAMe, an R package for Infinium DNA methylation analysis, and developed tests against public Gene Expression Omnibus datasets.
+\item Contributed tests and documentation to SeSAMe, an R package for Infinium DNA methylation analysis, validating against public Gene Expression Omnibus datasets.
 \end{itemize}
 
 \section{Selected projects}
@@ -67,9 +66,15 @@ B.S., Biomedical Engineering, 2024. Concentration: Neuroengineering. GPA: 3.99/4
 \begin{itemize}
 \item Released ABP and ECG model weights with inference code and documentation. \href{https://github.com/moberg-analytics/oss-models}{Source code}; \href{https://huggingface.co/moberg-analytics/okekeclean-abp}{ABP model}; \href{https://huggingface.co/moberg-analytics/okekeclean-ecg}{ECG model}.
 \end{itemize}
-\role{Meddibia}{2023 -- 2024}{Team hackathon and prototype project}
+\role{\href{https://github.com/Kabilan108/dictator}{Dictator} / \href{https://github.com/Kabilan108/siren}{Siren}}{2024 -- 2026}{Rust, Go, Python, Tokio, FastAPI, SQLite; Linux speech transcription}
 \begin{itemize}
-\item Built an AI health-assistant prototype for Philly Codefest 2023 and later explored medical-record digitization through customer discovery and an EMR prototype. The project did not reach customer deployment; prototype work ended in December 2024.
+\item Developed a Linux dictation client through concurrent Go and Rust daemon implementations, with cancellation, Unix-socket IPC, persistent microphone capture, and a native desktop interface.
+\item Built a self-hosted Whisper/Parakeet service with serialized GPU inference, cached vocabulary decoders, and durable meeting-transcription jobs with supervised diarization workers. Wrote model-comparison and recording-history benchmarking tools that distinguish edited references from model-generated transcripts.
+\end{itemize}
+\role{\href{https://github.com/Kabilan108/dotfiles}{NixOS fleet deployment and Stillsuit}}{2024 -- 2026}{Nix, Bash, Python, QML/JavaScript, systemd; deployment and desktop systems}
+\begin{itemize}
+\item Built deployment authorization around hardware-key-signed Git tags, per-host approvals, rollback checks, and serialized system activation; SSH automation reaches privileged systemd operations only through a fixed-command broker.
+\item Developed a Wayland desktop shell with validated plugin manifests, dependency ordering, and runtime service loading and recovery, with deployment and plugin-lifecycle regression tests.
 \end{itemize}
 \role{WazobiaCode}{May -- Sep 2024}{FastAPI, Next.js; education project}
 \begin{itemize}
@@ -80,7 +85,7 @@ B.S., Biomedical Engineering, 2024. Concentration: Neuroengineering. GPA: 3.99/4
 \item Built a preprocessing and differential-expression pipeline for over 11,000 RNA-seq datasets from DEE2. Trained autoencoders and explored learned representations for Gene Ontology term prediction; presented at the 2024 Society of Toxicology meeting.
 \end{itemize}
 
-\newpage
+
 \section{Peer-reviewed journal articles}
 \begin{enumerate}
 \item \textbf{Okeke, T. K.}, Shrestha, M., Moyer, E., Hirsch, K. G., May, T. L., He, Z., Tam, J., Faiver, L., Moberg, R., and Elmer, J. (2026). Evaluating artifact detection algorithms for the arterial blood pressure waveform acquired from the intensive care unit: A PRECICECAP informatics approach. \textit{Biomedical Signal Processing and Control}, 124, 110434. \doi{10.1016/j.bspc.2026.110434}.
@@ -93,39 +98,44 @@ B.S., Biomedical Engineering, 2024. Concentration: Neuroengineering. GPA: 3.99/4
 \end{enumerate}
 
 \section{Journal peer review}
-\textit{Biomedical Signal Processing and Control}, Elsevier, 2025 -- present.\\
-Four completed review assignments across three manuscripts, including one re-review; one additional manuscript review in progress. Completed reviews recorded on \href{https://orcid.org/0000-0002-4829-7726}{ORCID}.
+Reviewer, \textit{Biomedical Signal Processing and Control}, Elsevier, 2025 -- present.\\
+Eight completed review rounds across five manuscripts, including three re-reviews. Completed reviews recorded on \href{https://orcid.org/0000-0002-4829-7726}{ORCID}.
 
 \section{Technical skills}
-\textbf{Languages:} Python, R, Bash, C++, SQL, JavaScript/TypeScript, Kotlin.\\
-\textbf{Machine learning:} PyTorch, Transformers, scikit-learn, Weights \& Biases.\\
-\textbf{Software and analysis:} FastAPI, Flask, React, Android, Bluetooth sensor integration, Docker, physiological signal processing, Seurat, SquidPy, CellProfiler.
+\textbf{Languages:} Python, TypeScript/JavaScript, Rust, Go, C++, R, SQL, Bash, Nix, Kotlin.\\
+\textbf{Machine learning and statistics:} PyTorch, Hugging Face Transformers (training and fine-tuning), scikit-learn, statistical modeling in R and Python, Weights \& Biases, physiological signal processing, LLM agents and tool use (MCP).\\
+\textbf{Systems and infrastructure:} IBM Cloud, Cloudflare Workers and Pages, Kubernetes, Terraform, Docker, NixOS, PostgreSQL, SQLite, Convex, Jenkins, FastAPI, React, Android.\\
+\textbf{Regulated software:} IEC 62304, ISO 14971, FDA premarket cybersecurity, threat modeling, SBOMs.
 
 
-\newpage
+
 \section{Conference abstracts and presentations}
-\begin{itemize}
-\item \textbf{Okeke, T. K.}, et al. (2026). Spectrogram-Based Transfer Learning for Electrocardiogram (ECG) Artifact Detection in the ICU. \textit{Critical Care Medicine}, 54(3S), abstract 1599. \doi{10.1097/01.ccm.0001188392.79833.43}. Presented at SCCM Research Snapshot Theater, Chicago, March 24.
-\item \textbf{Okeke, T. K.}, et al. (2025). Transfer Learning for Artifact Detection in ICU-Collected Arterial Blood Pressure Waveforms. Neurocritical Care Society Annual Meeting, Montreal, September 19. Selected for Distinguished Professor Rounds; presented by coauthor Ethan Moyer.
-\item \textbf{Okeke, T. K.}, et al. (2025). Development of the Autonomous Communications Medical Ecosystem (ACME): A Multimodal Sensor Suite for Passive Data Collection During Combat Casualty Care. Poster MHSRS-25-15162, Military Health System Research Symposium, Kissimmee, FL, August 5. Presenting author.
-\item Moyer, E., Grym, G., \textbf{Okeke, T. K.}, Vitkovitsky, C., Youssef, A., Kim, E., Petrov, D., and Moberg, D. (2024). Case-Based Reasoning to Aid in Clinical Decision Support of TBI. Poster, IEEE Northeast Bioengineering Conference, Hoboken, NJ, April.
+\begin{itemize}[itemsep=1pt]
+\item Hirsch, K., May, T., Osborn, E., Case, N., \textbf{Okeke, T.}, He, Z., DiFiore, S., Geocadin, R., Gu, B., Zhang, M., and Elmer, J. (2026). Development of an AI/ML-Ready Pipeline for Multimodal Critical Care Data in Post-Arrest Patients: The Precision Care in Cardiac Arrest-ICECAP (PRECICECAP) Study. \textit{Resuscitation}, 226, S251. \doi{10.1016/s0300-9572(26)01339-0}. Poster, ERC Congress -- Resuscitation 2026, Milan; presented by Karen Hirsch.
+\item \textbf{Okeke, T.}, Moyer, E., Hirsch, K., May, T., He, Z., Tam, J., Faiver, L., Moberg, R., and Elmer, J. (2026). Spectrogram-Based Transfer Learning for Electrocardiogram (ECG) Artifact Detection in the ICU. \textit{Critical Care Medicine}, 54(3S), abstract 1599. \doi{10.1097/01.ccm.0001188392.79833.43}. Presented at SCCM Research Snapshot Theater, Chicago, IL, March 24, 2026.
+\item \textbf{Okeke, T. K.}, et al. (2025). Transfer Learning for Artifact Detection in ICU-Collected Arterial Blood Pressure Waveforms. Poster 21, Neurocritical Care Society Annual Meeting, Montreal, September 19, 2025. Selected for Distinguished Professor Rounds; presented by coauthor Ethan Moyer.
+\item \textbf{Okeke, T. K.}, Moyer, E. J., and Moberg, R. (2025). ACME: A Body-Worn Multimodal Sensor Suite Enabling Autonomous Documentation of Prehospital Care. Poster, Medical Autonomous Care State of the Science (MAC-SOS), University of Pittsburgh, Pittsburgh, PA, September 16, 2025. Presenting author.
+\item \textbf{Okeke, T. K.}, et al. (2025). Development of the Autonomous Communications Medical Ecosystem (ACME): A Multimodal Sensor Suite for Passive Data Collection During Combat Casualty Care. Poster MHSRS-25-15162, Military Health System Research Symposium, Kissimmee, FL, August 5, 2025. Presenting author.
+\item Moyer, E., Grym, G., \textbf{Okeke, T. K.}, Vitkovitsky, C., Youssef, A., Kim, E., Petrov, D., and Moberg, D. (2024). Case-Based Reasoning to Aid in Clinical Decision Support of TBI. Poster, IEEE Northeast Bioengineering Conference, Hoboken, NJ, April. Co-presenter.
 \item \textbf{Okeke, T. K.}, and Sacan, A. (2024). Utilizing Neural Network Autoencoders for Unsupervised Feature Learning from RNA-Seq Differential Expression Analysis Towards Gene Ontology Term Prediction. Poster, Society of Toxicology Annual Meeting, Salt Lake City, UT, March.
 \item \textbf{Okeke, T.}, Siddiq, K., Restrepo, M., Tadikonda, P., and Laudanski, K. (2022). Patterns of Urinary Biomarkers of Immunologic Activation and Sepsis in Patients With COVID-19. \textit{Critical Care Medicine}, 50(1), 74, abstract 181. \doi{10.1097/01.ccm.0000807048.74105.59}.
 \item Restrepo, M., \textbf{Okeke, T.}, Siddiq, K., Tadikonda, P., and Laudanski, K. (2022). Longitudinal Changes of Neuro-Specific Serum Proteins in COVID-19 Patients. \textit{Critical Care Medicine}, 50(1), 71, abstract 174. \doi{10.1097/01.ccm.0000807020.73561.ed}.
 \end{itemize}
 
-\section{Upcoming workshop}
-Primary workshop director and presenter, \href{https://ncs2026.conference-program.com/presentation/?id=WSHP116&sess=sess125}{The 2026 Informatics, Big Data, and AI Workshop}, Neurocritical Care Society Annual Meeting, October 20, 2026. With Brandon Foreman, Eric Rosenthal, and Morteza Zabihi.
+\section{Workshops and talks}
+\begin{itemize}[itemsep=1pt]
+\item Primary workshop director and presenter, \href{https://ncs2026.conference-program.com/presentation/?id=WSHP116&sess=sess125}{The 2026 Informatics, Big Data, and AI Workshop}, Neurocritical Care Society Annual Meeting, Seattle, WA, October 20, 2026. With Brandon Foreman, Morteza Zabihi, and Aya Shnawa.
+\item Speaker, ``AI Agents in Neurocritical Care,'' Innovation Hub, Neurocritical Care Society Annual Meeting, Seattle, WA, October 21, 2026.
+\end{itemize}
 
 \section{Honors and awards}
-\begin{itemize}[itemsep=2pt]
+\begin{itemize}[itemsep=1pt]
 \item UEV Venture Building Weekend, winning team, Xploit, March 2026.
 \item Foundry Startup in a Weekend, New Idea prize, Xploit, November 2025. Team award: \$1,550.
 \item Drexel Startups Fund, Meddibia, June 2024. Team project award: \$20,000.
 \item Baiada Institute Innovation Tournament, Aboki Learn, February 2024. Team award: \$5,000.
 \item HESI GTTC Professional Development Award, Spring 2023. Individual award: \$1,000.
 \item Philly Codefest Collaborative Team Award, Meddibia, March 2023. Team award: \$5,000.
-\item Drexel University Dean's List, 2019 -- 2024.
 \end{itemize}
 
 \section{Leadership}
